@@ -1,0 +1,54 @@
+{
+  "host": "CLEAN-WS01",
+  "collected_at": "2026-12-23T00:00:00.0000000Z",
+  "os": "Microsoft Windows NT 10.0.19045.0",
+  "sectors": {
+    "run_keys": [
+      {
+        "hive": "HKLM",
+        "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name": "VBoxTray",
+        "value": "C:\\Windows\\system32\\VBoxTray.exe"
+      }
+    ],
+    "micrkusite": { "exists": false, "values": [] },
+    "defender_exclusions": ["D:\\games\\tools"],
+    "services": [
+      {
+        "name": "Spooler",
+        "display_name": "Print Spooler",
+        "binary_path": "C:\\Windows\\System32\\spoolsv.exe",
+        "service_type": "Win32OwnProcess",
+        "start_mode": "Auto",
+        "state": "Running"
+      }
+    ],
+    "scheduled_tasks": [
+      {
+        "name": "OneDriveStandaloneUpdater",
+        "path": "\\",
+        "state": "Ready",
+        "actions": [{ "execute": "C:\\Program Files\\Microsoft OneDrive\\OneDriveStandaloneUpdater.exe", "arguments": "" }]
+      }
+    ],
+    "files": [
+      {
+        "path": "C:\\Windows\\System32\\cmd.exe",
+        "size": 1000,
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "tcp_connections": [
+      {
+        "local_address": "10.0.0.5",
+        "local_port": 50000,
+        "remote_address": "10.0.0.1",
+        "remote_port": 443,
+        "state": "Established",
+        "owning_process": 4321
+      }
+    ],
+    "dns_cache": ["example.com"],
+    "mutexes": []
+  }
+}

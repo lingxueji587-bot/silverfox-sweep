@@ -1,0 +1,7 @@
+﻿__pycache__/
+*.pyc
+out-test/
+*.tmp
+smoke.json
+report.json
+snapshot.json

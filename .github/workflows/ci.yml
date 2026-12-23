@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run tests
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\run_tests.ps1
+
+      - name: CLI smoke (clean snapshot)
+        shell: pwsh
+        run: |
+          .\silverfox-sweep.ps1 -SnapshotPath .\tests\fixtures\snapshot_clean.json -Json | Out-File smoke.json -Encoding utf8
+          if (-not (Test-Path smoke.json)) { throw "no output" }

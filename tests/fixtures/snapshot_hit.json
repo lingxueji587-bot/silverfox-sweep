@@ -1,0 +1,114 @@
+{
+  "host": "SF-LAB",
+  "collected_at": "2026-12-23T00:00:00.0000000Z",
+  "os": "Microsoft Windows NT 10.0.14393.0",
+  "sectors": {
+    "run_keys": [
+      {
+        "hive": "HKLM",
+        "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name": "Tencent SecurityHealth",
+        "value": "C:\\lab\\landed\\Iuv50J.exe"
+      },
+      {
+        "hive": "HKLM",
+        "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name": "Alibaba SecurityHealtha",
+        "value": "C:\\lab\\xps_test\\dpr8q2.exe"
+      },
+      {
+        "hive": "HKLM",
+        "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name": "VBoxTray",
+        "value": "C:\\Windows\\system32\\VBoxTray.exe"
+      }
+    ],
+    "micrkusite": {
+      "exists": true,
+      "values": ["dint", "assion", "ftime", "ehost", "ehost1", "ehost2"]
+    },
+    "defender_exclusions": [
+      "C:\\lab\\xps_test",
+      "D:\\666666\\honeypot"
+    ],
+    "services": [
+      {
+        "name": "TCLService",
+        "display_name": "TCLService",
+        "binary_path": "\\??\\C:\\Windows\\Temp\\ranchserv.jpg",
+        "service_type": "FileSystemDriver",
+        "start_mode": "Auto",
+        "state": "Running"
+      },
+      {
+        "name": "Spooler",
+        "display_name": "Print Spooler",
+        "binary_path": "C:\\Windows\\System32\\spoolsv.exe",
+        "service_type": "Win32OwnProcess",
+        "start_mode": "Auto",
+        "state": "Running"
+      }
+    ],
+    "scheduled_tasks": [
+      {
+        "name": "MicrosoftEdgeUpdateTaskab12cd",
+        "path": "\\",
+        "state": "Ready",
+        "actions": [{ "execute": "cmd.exe", "arguments": "/c echo x" }]
+      },
+      {
+        "name": "Task1",
+        "path": "\\",
+        "state": "Ready",
+        "actions": [{
+          "execute": "cmd.exe",
+          "arguments": "/c SCHTASKS /Run /TN \"Task1\" & reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths\" /v test /t REG_DWORD /d 0 /f"
+        }]
+      }
+    ],
+    "files": [
+      {
+        "path": "C:\\Windows\\Temp\\ranchserv.jpg",
+        "size": 123456,
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+        "path": "C:\\Program Files\\Common Files\\scvhost.exe",
+        "size": 149320,
+        "sha256": "6d6ba2bc9ad414837826f7278bc3e0116f1aeda02d0c2284ed65819f5d9180a8"
+      },
+      {
+        "path": "C:\\Windows\\System32\\cmd.exe",
+        "size": 1000,
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "tcp_connections": [
+      {
+        "local_address": "10.10.10.2",
+        "local_port": 49753,
+        "remote_address": "8.218.106.149",
+        "remote_port": 7000,
+        "state": "Established",
+        "owning_process": 1234
+      },
+      {
+        "local_address": "10.10.10.2",
+        "local_port": 50000,
+        "remote_address": "10.10.10.1",
+        "remote_port": 443,
+        "state": "Established",
+        "owning_process": 4321
+      }
+    ],
+    "dns_cache": [
+      "2027mz.oss-cn-hangzhou.aliyuncs.com",
+      "xi12gd.oss-cn-beijing.aliyuncs.com",
+      "example.com"
+    ],
+    "mutexes": [
+      "Global\\MicrkusiteUpdaterInstance",
+      "Global\\MyApp_ElevatedMutex"
+    ]
+  }
+}
